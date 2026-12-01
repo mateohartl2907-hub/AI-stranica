@@ -18,9 +18,25 @@
  
  include "zaglavlje.php";
 
- 
+
   
   ?>
+
+
+<?php $ocjena = 5; ?>
+<blockquote>
+    <p>Brzo su riješili problem s mrežom u uredu.</p>
+    <p><?php
+    for ($i = 1; $i <= 5; $i++) {
+        if ($i <= $ocjena) {
+            echo "★";
+        } else {
+            echo "☆";
+        }
+    }
+    ?> — Marina, računovodstvo</p>
+</blockquote>
+?>
 
   <main id="glavni-sadrzaj">
     <section class="hero">
