@@ -88,3 +88,19 @@ echo "Ukupna cijena svih usluga: " . $ukupno . " €<br>";
 echo "Najskuplja usluga: " . $najskuplja["naziv"] . " (" . $najskuplja["cijena"] . " €)<br>";
 echo "Broj usluga jeftinijih od 500 €: " . $jeftinijeOd500;
 ?>
+
+<?php
+$ocjene = [4, 5, 3, 5, 2];
+$prosjek = array_sum($ocjene) / count($ocjene);
+echo "Prosjek: " . number_format($prosjek, 2, ",", "") . "<br>";
+rsort($ocjene);
+echo "Ocjene silazno: " . implode(", ", $ocjene) . "<br>";
+$tekst = "HTML,CSS,PHP,SQL";
+$tehnologije = explode(",", $tekst);
+
+echo "<ul>";
+foreach ($tehnologije as $tech) {
+    echo "<li>$tech</li>";
+}
+echo "</ul>";
+?>

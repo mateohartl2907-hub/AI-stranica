@@ -22,20 +22,42 @@
   
   ?>
 
+<?php
+// TSD-4RT | INICIJALI | 2026-12-08
 
-<?php $ocjena = 5; ?>
-<blockquote>
-    <p>Brzo su riješili problem s mrežom u uredu.</p>
-    <p><?php
-    for ($i = 1; $i <= 5; $i++) {
-        if ($i <= $ocjena) {
-            echo "★";
-        } else {
-            echo "☆";
-        }
-    }
-    ?> — Marina, računovodstvo</p>
-</blockquote>
+$misljenja = [
+    [
+        "ime"   => "Marko K.",
+        "tekst" => "Vrlo brza i profesionalna procjena sigurnosnih propusta.",
+        "ocjena" => 5
+    ],
+    [
+        "ime"   => "Ana M.",
+        "tekst" => "Korisne preporuke i jasna komunikacija kroz cijeli proces.",
+        "ocjena" => 4
+    ],
+    [
+        "ime"   => "Ivan P.",
+        "tekst" => "Dobro odrađen posao, uz mogućnost još detaljnijeg izvještaja.",
+        "ocjena" => 4
+    ]
+];
+
+$zbrojOcjena = 0;
+
+foreach ($misljenja as $misljenje) {
+    $zbrojOcjena += $misljenje["ocjena"];
+    $zvjezdice = str_repeat("★", (int)$misljenje["ocjena"]);
+
+    echo "<div>";
+    echo "<strong>" . htmlspecialchars($misljenje["ime"]) . "</strong> ";
+    echo "<span>" . $zvjezdice . " (" . $misljenje["ocjena"] . "/5)</span><br>";
+    echo "<p>" . htmlspecialchars($misljenje["tekst"]) . "</p>";
+    echo "</div><hr>";
+}
+
+$prosjek = count($misljenja) > 0 ? $zbrojOcjena / count($misljenja) : 0;
+echo "<p><strong>Prosječna ocjena: " . number_format($prosjek, 1, ",", "") . "</strong></p>";
 ?>
 
   <main id="glavni-sadrzaj">

@@ -1,4 +1,60 @@
 <?php
+define("PDV", 0.25);
+
+$usluge = [
+    [
+        "naziv" => "Procjena rizika",
+        "opis" => "Analiza sigurnosnih prijetnji i ranjivosti sustava.",
+        "cijena" => 450
+    ],
+    [
+        "naziv" => "Sigurnosna analiza",
+        "opis" => "Detaljno testiranje mreže i aplikacija.",
+        "cijena" => 1280
+    ],
+    [
+        "naziv" => "Edukacija zaposlenika",
+        "opis" => "Radionica o prepoznavanju phishing napada i zaštiti podataka.",
+        "cijena" => 300
+    ]
+    
+];
+
+$ukupnoSve = 0;
+?>
+
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+        <tr>
+            <th>Naziv</th>
+            <th>Opis</th>
+            <th>Cijena bez PDV-a</th>
+            <th>PDV (25%)</th>
+            <th>Ukupno s PDV-om</th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($usluge as $usluga): ?>
+            <?php
+                $iznosPdv = $usluga["cijena"] * PDV;
+                $ukupno = $usluga["cijena"] + $iznosPdv;
+                $ukupnoSve += $ukupno;
+            ?>
+            <tr>
+                <td><?= $usluga["naziv"] ?></td>
+                <td><?= $usluga["opis"] ?></td>
+                <td><?= number_format($usluga["cijena"], 2, ",", ".") ?> €</td>
+                <td><?= number_format($iznosPdv, 2, ",", ".") ?> €</td>
+                <td><?= number_format($ukupno, 2, ",", ".") ?> €</td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>
+
+<p>Ukupna cijena svih usluga (s PDV-om): <strong><?= number_format($ukupnoSve, 2, ",", ".") ?> €</strong></p>
+<p>Ukupan broj usluga: <strong><?= count($usluge) ?></strong></p>
+
+<?php
 const PDV = 0.25;
 
 // Nazivi i cijene usluga bez PDV-a

@@ -4,7 +4,24 @@
  
  
  ?>
+<?php
+$izbornik = [
+    "index.php"    => "Početna",
+    "usluge.php"   => "Usluge",
+    "kontakt.php"  => "Kontakt",
+  
+];
 
+$trenutnaStranica = $trenutnaStranica ?? "";
+?>
+
+
+<nav>
+    <?php foreach ($izbornik as $datoteka => $natpis): ?>
+        <?php $klasa = ($datoteka === $trenutnaStranica) ? ' class="aktivna"' : ''; ?>
+        <a href="<?= $datoteka ?>"<?= $klasa ?>><?= $natpis ?></a>
+    <?php endforeach; ?>
+</nav>
 <header class="site-header">
     <div class="wrap">
       <a class="brand" href="index.html">
