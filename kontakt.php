@@ -1,3 +1,7 @@
+<?php
+require_once "dijelovi/funkcije.php";
+?>
+
 <!DOCTYPE html>
 <html lang="hr">
 <head>

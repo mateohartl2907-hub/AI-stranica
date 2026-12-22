@@ -1,3 +1,10 @@
+
+<?php
+require_once "dijelovi/funkcije.php";
+?>
+
+
+
 <?php
 define("PDV", 0.25);
 

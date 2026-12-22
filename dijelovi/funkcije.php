@@ -20,32 +20,16 @@ function jeOtvoreno($dan, $sat) {
 
 ?>
 
-<?php
-const PDV = 0.25;
 
-function cijenaSPdv(float $cijena, ?float $stopa = null): float {
-    $stopa = $stopa ?? PDV;
-    return $cijena * (1 + $stopa);
-}
+ <?php
+  echo formatirajCijenu(cijenaSPdv($usluga["cijena"])); 
+ formatirajCijenu($usluga["cijena"]))
+ echo zvjezdice($m["ocjena"]); 
+ if (jeOtvoreno($dan, $sat))
+ ?>
+ 
 
-function formatirajCijenu(float $iznos): string {
-    return number_format($iznos, 2, ',', '.') . ' €';
-}
 
-function zvjezdice(int|float $ocjena, int $maks = 5): string {
-    $pune = max(0, min($maks, (int) round($ocjena)));
-    $prazne = $maks - $pune;
-    return str_repeat('★', $pune) . str_repeat('☆', $prazne);
-}
-
-function jeOtvoreno(int $dan, int $sat): bool {
-    if ($dan >= 1 && $dan <= 5) {
-        return $sat >= 8 && $sat < 16;
-    }
-    return false;
-}
-
-?>
 
 <?php
 
