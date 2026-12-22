@@ -26,43 +26,6 @@ require_once "dijelovi/funkcije.php";
   
   ?>
 
-<?php
-// TSD-4RT | INICIJALI | 2026-12-08
-
-$misljenja = [
-    [
-        "ime"   => "Marko K.",
-        "tekst" => "Vrlo brza i profesionalna procjena sigurnosnih propusta.",
-        "ocjena" => 5
-    ],
-    [
-        "ime"   => "Ana M.",
-        "tekst" => "Korisne preporuke i jasna komunikacija kroz cijeli proces.",
-        "ocjena" => 4
-    ],
-    [
-        "ime"   => "Ivan P.",
-        "tekst" => "Dobro odrađen posao, uz mogućnost još detaljnijeg izvještaja.",
-        "ocjena" => 4
-    ]
-];
-
-$zbrojOcjena = 0;
-
-foreach ($misljenja as $misljenje) {
-    $zbrojOcjena += $misljenje["ocjena"];
-    $zvjezdice = str_repeat("★", (int)$misljenje["ocjena"]);
-
-    echo "<div>";
-    echo "<strong>" . htmlspecialchars($misljenje["ime"]) . "</strong> ";
-    echo "<span>" . $zvjezdice . " (" . $misljenje["ocjena"] . "/5)</span><br>";
-    echo "<p>" . htmlspecialchars($misljenje["tekst"]) . "</p>";
-    echo "</div><hr>";
-}
-
-$prosjek = count($misljenja) > 0 ? $zbrojOcjena / count($misljenja) : 0;
-echo "<p><strong>Prosječna ocjena: " . number_format($prosjek, 1, ",", "") . "</strong></p>";
-?>
 
   <main id="glavni-sadrzaj">
     <section class="hero">
@@ -216,6 +179,44 @@ echo "<p><strong>Prosječna ocjena: " . number_format($prosjek, 1, ",", "") . "<
         <p style="margin-top:1.75rem;"><a class="btn btn-outline btn-sm" href="o-nama.php">Upoznajte cijeli tim</a></p>
       </div>
     </section>
+
+    <?php
+
+    $misljenja = [
+    [
+        "ime"   => "Marko K.",
+        "tekst" => "Vrlo brza i profesionalna procjena sigurnosnih propusta.",
+        "ocjena" => 5
+    ],
+    [
+        "ime"   => "Ana M.",
+        "tekst" => "Korisne preporuke i jasna komunikacija kroz cijeli proces.",
+        "ocjena" => 4
+    ],
+    [
+        "ime"   => "Ivan P.",
+        "tekst" => "Dobro odrađen posao, uz mogućnost još detaljnijeg izvještaja.",
+        "ocjena" => 4
+    ]
+];
+
+$zbrojOcjena = 0;
+
+foreach ($misljenja as $misljenje) {
+    $zbrojOcjena += $misljenje["ocjena"];
+    $zvjezdice = str_repeat("★", (int)$misljenje["ocjena"]);
+
+    echo "<div>";
+    echo "<strong>" . htmlspecialchars($misljenje["ime"]) . "</strong> ";
+    echo "<span>" . $zvjezdice . " (" . $misljenje["ocjena"] . "/5)</span><br>";
+    echo "<p>" . htmlspecialchars($misljenje["tekst"]) . "</p>";
+    echo "</div><hr>";
+}
+
+$prosjek = count($misljenja) > 0 ? $zbrojOcjena / count($misljenja) : 0;
+echo "<p><strong>Prosječna ocjena: " . number_format($prosjek, 1, ",", "") . "</strong></p>";
+?>
+
 
     <section>
       <div class="wrap">
