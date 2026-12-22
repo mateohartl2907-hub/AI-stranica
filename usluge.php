@@ -410,5 +410,17 @@ for ($racunala = 5; $racunala <= 50; $racunala += 5) {
 ?>
 </table>
 
+<?php
+require_once "dijelovi/funkcije.php";
+?>
+
+<?php foreach ($usluge as $usluga): ?>
+    <div class="usluga">
+        <h3><?php echo htmlspecialchars($usluga["naziv"]); ?></h3>
+        <p>Bez PDV-a: <?php echo formatirajCijenu($usluga["cijena"]); ?></p>
+        <p>S PDV-om: <?php echo formatirajCijenu(cijenaSPdv($usluga["cijena"])); ?></p>
+    </div>
+<?php endforeach; ?>
+
 </body>
 </html>

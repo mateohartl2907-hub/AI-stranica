@@ -288,6 +288,19 @@ if ($dan >= 1 && $dan <= 5 && $sat >= 8 && $sat < 16) {
   </footer>
   <script src="js/script.js"></script>
 
+  <?php
+require_once "dijelovi/funkcije.php";
+
+$dan = (int) date("N"); 
+$sat = (int) date("G"); 
+?>
+
+<?php if (jeOtvoreno($dan, $sat)): ?>
+    <p>Otvoreno</p>
+<?php else: ?>
+    <p>Zatvoreno</p>
+<?php endif; ?>
+
 
   
 </body>

@@ -66,6 +66,7 @@ echo "<p><strong>Prosječna ocjena: " . number_format($prosjek, 1, ",", "") . "<
         <div>
           <div class="redaction"><span style="width:120px"></span><span style="width:90px"></span><span style="width:140px"></span></div>
           <span class="file-tag">DOSJE br. STR-2026-001</span>
+          <p><?php echo pozdravPremaSatu((int) date("G")); ?></p>
           <h1>Štitimo ono što je vašoj tvrtki najvrjednije — prije nego što to netko drugi pokuša iskoristiti.</h1>
           <p class="lede">STRAŽA je hrvatska tvrtka za informacijsku i kibernetičku sigurnost. Provodimo penetracijska testiranja, sigurnosne audite i edukacije te pomažemo tvrtkama da postanu i ostanu sigurne — bez nepotrebnog stručnog žargona.</p>
           <div class="hero-ctas">
@@ -311,5 +312,16 @@ echo "<p><strong>Prosječna ocjena: " . number_format($prosjek, 1, ",", "") . "<
  ?>
 
   <script src="js/script.js"></script>
+
+  <?php
+require_once "dijelovi/funkcije.php";
+?>
+
+<?php foreach ($m as $stavka): ?>
+    <div class="stavka">
+        <span><?php echo zvjezdice($stavka["ocjena"]); ?></span>
+    </div>
+<?php endforeach; ?>
+
 </body>
 </html>
