@@ -21,12 +21,7 @@ function jeOtvoreno($dan, $sat) {
 ?>
 
 
- <?php
-  echo formatirajCijenu(cijenaSPdv($usluga["cijena"])); 
- formatirajCijenu($usluga["cijena"]))
- echo zvjezdice($m["ocjena"]); 
- if (jeOtvoreno($dan, $sat))
- ?>
+
  
 
 
